@@ -1,0 +1,411 @@
+/* ==========================================================================
+   SERVISPRO — FRONTEND CRAFT LAYER (Tactile Hardware Bench Aesthetic)
+   Anti-AI-Slop Layer: mempertahankan seluruh class/ID Bootstrap & PHP
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Surface Hierarchy - Deep Graphite & Bench Slate */
+  --sp-bg-canvas: #0c0e12;
+  --sp-bg-surface: #13161d;
+  --sp-bg-elevated: #1a1e27;
+  --sp-bg-subtle: #212632;
+
+  /* Hairline Borders (Menggantikan drop-shadow generik) */
+  --sp-border-subtle: rgba(255, 255, 255, 0.08);
+  --sp-border-strong: rgba(255, 255, 255, 0.15);
+  --sp-border-focus: rgba(245, 158, 11, 0.55);
+
+  /* Brand & Diagnostic Accents (Copper/Amber + PCB Emerald) */
+  --sp-accent: #f59e0b;
+  --sp-accent-hover: #fbbf24;
+  --sp-accent-soft: rgba(245, 158, 11, 0.14);
+  --sp-emerald: #10b981;
+  --sp-emerald-soft: rgba(16, 185, 129, 0.14);
+  --sp-sky: #38bdf8;
+  --sp-sky-soft: rgba(56, 189, 248, 0.14);
+  --sp-rose: #f43f5e;
+  --sp-rose-soft: rgba(244, 63, 94, 0.14);
+
+  /* Typography */
+  --sp-text-primary: #f1f5f9;
+  --sp-text-secondary: #94a3b8;
+  --sp-text-muted: #64748b;
+  --sp-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry (Tegas & presisi) */
+  --sp-radius-sm: 6px;
+  --sp-radius-md: 10px;
+  --sp-radius-lg: 14px;
+  --sp-transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-bs-theme="light"],
+body.light-mode {
+  --sp-bg-canvas: #f4f5f7;
+  --sp-bg-surface: #ffffff;
+  --sp-bg-elevated: #f8fafc;
+  --sp-bg-subtle: #eef1f5;
+  --sp-border-subtle: rgba(15, 23, 42, 0.08);
+  --sp-border-strong: rgba(15, 23, 42, 0.16);
+  --sp-text-primary: #0f172a;
+  --sp-text-secondary: #475569;
+  --sp-text-muted: #64748b;
+}
+
+/* 1. Base & Typography Craft */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sp-font-sans);
+  background-color: var(--sp-bg-canvas);
+  color: var(--sp-text-primary);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  /* Grid kotak-kotak 32px sudah dihapus total — sekarang smooth gradient saja */
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--sp-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--sp-text-primary);
+}
+
+.text-muted {
+  color: var(--sp-text-secondary) !important;
+}
+
+/* Angka tabular & kode teknisi (tiket, harga, stok, tanggal) */
+.sp-mono,
+code,
+pre,
+.invoice-number,
+.ticket-id,
+.badge,
+td.text-end,
+.stat-value {
+  font-family: var(--sp-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Navigation & Scroll Progress */
+.scroll-progress {
+  background: linear-gradient(90deg, var(--sp-accent), #fbbf24) !important;
+}
+
+.navbar-custom,
+.navbar,
+.dropdown-menu {
+  background-color: rgba(19, 22, 29, 0.92) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--sp-border-subtle) !important;
+}
+
+.dropdown-menu {
+  border: 1px solid var(--sp-border-strong) !important;
+  border-radius: var(--sp-radius-md) !important;
+  padding: 0.4rem;
+}
+
+.dropdown-item {
+  color: var(--sp-text-secondary);
+  border-radius: var(--sp-radius-sm);
+  font-size: 0.875rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--sp-bg-subtle);
+  color: var(--sp-text-primary);
+}
+
+.nav-link {
+  color: var(--sp-text-secondary) !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: var(--sp-radius-sm);
+  transition: background-color var(--sp-transition), color var(--sp-transition);
+}
+
+.nav-link:hover {
+  color: var(--sp-text-primary) !important;
+  background-color: var(--sp-bg-subtle);
+}
+
+.nav-link.active {
+  color: var(--sp-accent) !important;
+  background-color: var(--sp-accent-soft) !important;
+  font-weight: 600;
+}
+
+/* 3. Cards & Bento Containers (Hairline Border + Crisp Surface) */
+.card,
+.stat-card,
+.service-card,
+.modal-content,
+.list-group-item,
+.auth-card {
+  background-color: var(--sp-bg-surface) !important;
+  border: 1px solid var(--sp-border-subtle) !important;
+  border-radius: var(--sp-radius-lg) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  color: var(--sp-text-primary);
+  transition: border-color var(--sp-transition), transform var(--sp-transition), background-color var(--sp-transition);
+}
+
+.card-header,
+.card-footer,
+.modal-header,
+.modal-footer {
+  background-color: transparent !important;
+  border-color: var(--sp-border-subtle) !important;
+  padding: 1rem 1.25rem;
+}
+
+.card:hover,
+.stat-card:hover,
+.service-card:hover {
+  border-color: var(--sp-border-strong) !important;
+}
+
+.service-card[data-status="selesai"],
+.card-status-selesai {
+  border-left: 3px solid var(--sp-emerald) !important;
+}
+
+.service-card[data-status="proses"],
+.card-status-proses {
+  border-left: 3px solid var(--sp-accent) !important;
+}
+
+.service-card[data-status="menunggu"],
+.card-status-menunggu {
+  border-left: 3px solid var(--sp-sky) !important;
+}
+
+.service-card[data-status="batal"],
+.card-status-batal {
+  border-left: 3px solid var(--sp-rose) !important;
+}
+
+/* 4. Buttons dengan Feedback Taktil */
+.btn {
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--sp-radius-sm);
+  letter-spacing: -0.005em;
+  transition: all var(--sp-transition);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary,
+.btn-warning {
+  background: var(--sp-accent) !important;
+  border-color: var(--sp-accent) !important;
+  color: #0c0e12 !important;
+  font-weight: 700;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-warning:hover,
+.btn-warning:focus {
+  background: var(--sp-accent-hover) !important;
+  border-color: var(--sp-accent-hover) !important;
+  color: #0c0e12 !important;
+  box-shadow: 0 0 0 3px var(--sp-accent-soft) !important;
+}
+
+.btn-outline-secondary,
+.btn-secondary,
+.btn-light {
+  background-color: var(--sp-bg-elevated) !important;
+  border-color: var(--sp-border-strong) !important;
+  color: var(--sp-text-primary) !important;
+}
+
+.btn-outline-secondary:hover,
+.btn-secondary:hover,
+.btn-light:hover {
+  background-color: var(--sp-bg-subtle) !important;
+  border-color: var(--sp-text-muted) !important;
+}
+
+/* 5. Form Controls Presisi */
+.form-control,
+.form-select,
+.input-group-text {
+  background-color: var(--sp-bg-elevated) !important;
+  border: 1px solid var(--sp-border-strong) !important;
+  border-radius: var(--sp-radius-sm) !important;
+  color: var(--sp-text-primary) !important;
+  font-size: 0.9rem;
+  transition: border-color var(--sp-transition), box-shadow var(--sp-transition);
+}
+
+.form-control::placeholder {
+  color: var(--sp-text-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--sp-accent) !important;
+  box-shadow: 0 0 0 3px var(--sp-accent-soft) !important;
+  outline: none;
+}
+
+.form-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sp-text-secondary);
+}
+
+/* 6. Data Tables */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sp-text-primary);
+  --bs-table-border-color: var(--sp-border-subtle);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.03);
+  margin-bottom: 0;
+  font-size: 0.88rem;
+}
+
+.table thead th {
+  background-color: var(--sp-bg-elevated) !important;
+  color: var(--sp-text-secondary) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--sp-border-strong) !important;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 0.82rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--sp-border-subtle);
+  color: var(--sp-text-primary);
+}
+
+/* 7. Diagnostic LED Badges */
+.badge {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.36em 0.68em;
+  border-radius: 5px;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.badge.bg-success {
+  background-color: var(--sp-emerald-soft) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.badge.bg-warning {
+  background-color: var(--sp-accent-soft) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge.bg-info,
+.badge.bg-primary {
+  background-color: var(--sp-sky-soft) !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.badge.bg-danger {
+  background-color: var(--sp-rose-soft) !important;
+  color: #fb7185 !important;
+  border: 1px solid rgba(244, 63, 94, 0.28);
+}
+
+/* 8. Footer */
+.footer-custom {
+  background-color: var(--sp-bg-surface) !important;
+  border-top: 1px solid var(--sp-border-subtle);
+  color: var(--sp-text-secondary);
+}
+
+/* 9. Invoice Print */
+.sp-receipt-divider {
+  border: 0;
+  border-top: 1px dashed var(--sp-border-strong);
+  margin: 1.25rem 0;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .card {
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+  }
+}
+
+/* 10. Toast Notification */
+.sp-toast-stack {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.sp-toast-item {
+  pointer-events: auto;
+  background: var(--sp-bg-elevated);
+  border: 1px solid var(--sp-border-strong);
+  border-left: 3px solid var(--sp-accent);
+  color: var(--sp-text-primary);
+  padding: 0.72rem 1rem;
+  border-radius: var(--sp-radius-md);
+  font-size: 0.85rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  animation: spSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes spSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

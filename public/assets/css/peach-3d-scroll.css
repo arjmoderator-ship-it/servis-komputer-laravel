@@ -1,0 +1,183 @@
+/* ==========================================================================
+   PEACH-STYLE INTERACTIVE 3D & SCROLL CHOREOGRAPHY LAYER
+   Non-destructive overlay untuk ServisKomputer Pro
+   ========================================================================== */
+
+:root {
+  --peach-amber: #f59e0b;
+  --peach-cyan: #38bdf8;
+  --peach-emerald: #10b981;
+  --peach-glow: rgba(56, 189, 248, 0.24);
+  --peach-amber-glow: rgba(245, 158, 11, 0.22);
+  --peach-glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* 1. Fixed 3D WebGL Stage (pointer-events: none agar 100% tombol/form tetap bisa diklik) */
+#peach-3d-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pada landing page index.php, tampilkan stage di atas .sc-sticky (z-index:2) namun di bawah .after-craft (z-index:5) */
+body.peach-landing-page #peach-3d-stage {
+  z-index: 3;
+}
+
+#peach-3d-stage.is-ready {
+  opacity: 1;
+}
+
+#peach-3d-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Ambient Radial Glow di belakang objek 3D */
+#peach-3d-ambient {
+  position: fixed;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.14) 0%,
+    rgba(56, 189, 248, 0.08) 45%,
+    transparent 70%
+  );
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  transition: left 0.35s ease-out, top 0.35s ease-out;
+}
+
+body.peach-landing-page #peach-3d-ambient {
+  z-index: 3;
+}
+
+/* Pastikan konten utama halaman dalam berada di atas layer 3D */
+body:not(.peach-landing-page) > nav,
+body:not(.peach-landing-page) > header,
+body:not(.peach-landing-page) > main,
+body:not(.peach-landing-page) > section,
+body:not(.peach-landing-page) > footer,
+body:not(.peach-landing-page) .navbar,
+body:not(.peach-landing-page) .container,
+body:not(.peach-landing-page) .container-fluid {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2. Interactive 3D Tilt & Specular Glare pada Card */
+.peach-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+  will-change: transform;
+}
+
+.peach-tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.11),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.peach-tilt-card:hover::after {
+  opacity: 1;
+}
+
+.peach-tilt-card:hover {
+  border-color: rgba(245, 158, 11, 0.42) !important;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55),
+              0 0 22px -6px var(--peach-amber-glow) !important;
+}
+
+/* 3. Safe 3D Depth Scroll Reveal (Tidak pernah memaksa opacity: 0 permanen) */
+.peach-reveal {
+  transform: perspective(1000px) translateY(22px) rotateX(4deg) scale(0.985);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.peach-reveal.is-visible {
+  transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+}
+
+/* 4. Floating HUD Toggle (Pojok Kiri Bawah agar tidak bertabrakan dengan toast kanan bawah) */
+#peach-3d-hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1080;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--peach-glass-border);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.25s ease;
+}
+
+#peach-3d-hud:hover {
+  border-color: var(--peach-amber);
+  box-shadow: 0 0 14px var(--peach-amber-glow);
+}
+
+#peach-3d-hud .peach-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--peach-emerald);
+  box-shadow: 0 0 8px var(--peach-emerald);
+}
+
+#peach-3d-hud.is-off .peach-dot {
+  background: #64748b;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  #peach-3d-stage {
+    opacity: 0.45;
+  }
+  #peach-3d-ambient {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #peach-3d-stage,
+  #peach-3d-ambient,
+  .peach-reveal {
+    transition: none !important;
+    transform: none !important;
+  }
+}

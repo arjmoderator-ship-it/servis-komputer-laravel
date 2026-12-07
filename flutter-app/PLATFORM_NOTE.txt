@@ -1,0 +1,8 @@
+Platform yang didukung ServisPro Flutter:
+- Android
+- iOS (butuh Mac)
+- macOS
+- Windows 10/11 (desktop) — lihat SETUP_WINDOWS10.md
+
+Generate folder windows:
+  flutter create . --platforms=windows

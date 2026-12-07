@@ -1,0 +1,35 @@
+========================================
+ CARA AKTIFKAN EMAIL REAL (Gmail SMTP)
+========================================
+
+1. Buka: https://myaccount.google.com/security
+   - Aktifkan "2-Step Verification" (verifikasi 2 langkah)
+
+2. Buka: https://myaccount.google.com/apppasswords
+   - Pilih app: Mail
+   - Pilih device: Windows Computer (atau Other)
+   - Klik Generate
+   - Copy password 16 digit (contoh: abcd efgh ijkl mnop)
+
+3. Edit file: config/mail.php
+
+   Ganti baris ini:
+
+   define('SMTP_USER', 'ISI_EMAIL_GMAIL_KAMU@gmail.com');
+   define('SMTP_PASS', 'ISI_APP_PASSWORD_16_DIGIT');
+
+   Menjadi misalnya:
+
+   define('SMTP_USER', 'namakamu@gmail.com');
+   define('SMTP_PASS', 'abcdefghijklmnop');   // tanpa spasi
+
+4. Pastikan:
+   define('MAIL_ENABLED', true);
+   define('MAIL_DEMO_MODE', false);
+
+5. Simpan, lalu coba daftar akun lagi.
+   Kode verifikasi akan masuk ke inbox / folder Spam email yang didaftarkan.
+
+Catatan:
+- Jangan pakai password Gmail biasa, harus App Password.
+- Kalau gagal, cek file storage/email_logs/ dan error log Apache.

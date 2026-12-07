@@ -1,0 +1,439 @@
+/* =========================================================
+   FULL-PAGE SCROLL CRAFT
+   Seluruh layar = scene. Scroll = masuk toko.
+   ========================================================= */
+
+.scrollcraft-body {
+    background: #020617;
+}
+
+.sc-root {
+    position: relative;
+    background: #020617;
+}
+
+/* sticky full viewport */
+.sc-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* panjang scroll = 3.5 layar */
+.sc-spacer {
+    height: 350vh;
+    pointer-events: none;
+}
+
+/* setiap scene = full screen, stacked */
+.sc-scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform;
+}
+
+.sc-scene.is-live {
+    pointer-events: auto;
+}
+
+/* ---------- SCENE A: luar toko ---------- */
+.sc-outside {
+    background: #0f172a;
+}
+.sc-sky {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 100% 70% at 50% -10%, #1e3a5f 0%, transparent 55%),
+        linear-gradient(180deg, #020617 0%, #0f172a 40%, #1e3a5f 100%);
+}
+.sc-ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 18%;
+    background: linear-gradient(180deg, #334155, #1e293b);
+}
+.sc-building {
+    position: absolute;
+    bottom: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(520px, 88vw);
+    height: min(52vh, 420px);
+}
+.sc-sign {
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 800;
+    text-align: center;
+    padding: 0.55rem;
+    border-radius: 6px;
+    letter-spacing: 0.1em;
+    font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    z-index: 2;
+}
+.sc-awning {
+    position: absolute;
+    top: 12%;
+    left: 5%;
+    right: 5%;
+    height: 32px;
+    background: repeating-linear-gradient(90deg, #dc2626 0 22px, #fef2f2 22px 44px);
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+.sc-wall {
+    position: absolute;
+    top: 18%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #334155;
+    border: 5px solid #1e293b;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 0 60px rgba(0,0,0,0.35);
+}
+.sc-window {
+    position: absolute;
+    top: 18%;
+    width: 26%;
+    height: 30%;
+    background: linear-gradient(160deg, #7dd3fc, #0ea5e9);
+    border: 4px solid #0f172a;
+    border-radius: 6px;
+    box-shadow: inset 0 0 30px rgba(255,255,255,0.35);
+}
+.sc-w-l { left: 10%; }
+.sc-w-r { right: 10%; }
+.sc-door-closed {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22%;
+    height: 48%;
+    background: #1e293b;
+    border: 4px solid #0f172a;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+}
+.sc-door-panel {
+    position: absolute;
+    inset: 10%;
+    background: #0f172a;
+    border-radius: 4px;
+}
+.sc-handle {
+    position: absolute;
+    right: 14%;
+    top: 48%;
+    width: 12px;
+    height: 12px;
+    background: #f59e0b;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #f59e0b;
+}
+
+.sc-copy {
+    position: absolute;
+    left: 6%;
+    top: 22%;
+    max-width: 420px;
+    color: #fff;
+    z-index: 5;
+}
+.sc-copy h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+}
+.sc-copy p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+.sc-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+}
+.sc-hint span {
+    width: 20px;
+    height: 32px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 10px;
+    position: relative;
+}
+.sc-hint span::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 3px;
+    height: 7px;
+    margin-left: -1.5px;
+    background: #fff;
+    border-radius: 2px;
+    animation: scWheel 1.5s ease-in-out infinite;
+}
+@keyframes scWheel {
+    to { opacity: 0; transform: translateY(10px); }
+}
+
+.sc-copy-center {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 90vw;
+}
+.sc-copy-center h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+}
+.sc-copy-bottom {
+    left: 50%;
+    top: auto;
+    bottom: 12%;
+    transform: translateX(-50%);
+    text-align: center;
+    max-width: 90vw;
+}
+.sc-copy-bottom h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+}
+
+/* ---------- SCENE B: doorway ---------- */
+.sc-doorway {
+    background: #020617;
+}
+.sc-door-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #1e293b 0%, #020617 70%);
+}
+.sc-door-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+}
+.sc-door-frame {
+    width: min(480px, 78vw);
+    height: min(70vh, 520px);
+    background: #1e293b;
+    border: 12px solid #334155;
+    border-radius: 12px 12px 0 0;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+.sc-door-l, .sc-door-r {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: linear-gradient(180deg, #64748b, #1e293b);
+    will-change: transform;
+}
+.sc-door-l {
+    left: 0;
+    border-right: 2px solid #0f172a;
+    transform-origin: left center;
+}
+.sc-door-r {
+    right: 0;
+    border-left: 2px solid #0f172a;
+    transform-origin: right center;
+}
+.sc-door-l::after, .sc-door-r::after {
+    content: '';
+    position: absolute;
+    top: 48%;
+    width: 14px;
+    height: 14px;
+    background: #f59e0b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #f59e0b;
+}
+.sc-door-l::after { right: 12%; }
+.sc-door-r::after { left: 12%; }
+.sc-door-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(14,165,233,0.5), transparent 60%);
+    opacity: 0;
+    will-change: opacity;
+}
+
+/* ---------- SCENE C: interior ---------- */
+.sc-inside {
+    background: #0f172a;
+}
+.sc-room {
+    position: absolute;
+    inset: 0;
+}
+.sc-ceiling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12%;
+    background: linear-gradient(180deg, #1e293b, transparent);
+}
+.sc-shelf {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    height: 14px;
+    background: #64748b;
+    border-radius: 3px;
+    box-shadow: 0 6px 0 #334155;
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    padding: 0 20px 18px;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.sc-shelf-1 { top: 16%; }
+.sc-shelf-2 { top: 32%; }
+.sc-pcs {
+    position: absolute;
+    bottom: 28%;
+    left: 10%;
+    width: 80px;
+    height: 110px;
+    background: #334155;
+    border-radius: 8px;
+    box-shadow: 14px 0 0 #1e293b, 28px 0 0 #475569;
+}
+.sc-counter {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 24%;
+    background: linear-gradient(180deg, #78716c, #44403c);
+    border-top: 8px solid #a8a29e;
+}
+.sc-monitor {
+    position: absolute;
+    bottom: 26%;
+    right: 12%;
+    width: min(160px, 28vw);
+    height: min(110px, 18vh);
+    background: #0ea5e9;
+    border: 8px solid #0f172a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 0 50px rgba(14,165,233,0.5);
+    animation: monPulse 2.5s ease-in-out infinite;
+}
+@keyframes monPulse {
+    0%,100% { box-shadow: 0 0 24px rgba(14,165,233,0.35); }
+    50% { box-shadow: 0 0 60px rgba(14,165,233,0.65); }
+}
+
+/* UI progress */
+.sc-ui {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.sc-dots {
+    display: flex;
+    gap: 10px;
+}
+.sc-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    transition: all 0.3s;
+}
+.sc-dots i.active {
+    background: #38bdf8;
+    transform: scale(1.4);
+}
+.sc-bar {
+    width: min(280px, 50vw);
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.sc-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1a56db, #38bdf8);
+    will-change: width;
+}
+
+/* features tetap */
+.feature-tile {
+    display: block;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.25rem 1rem;
+    height: 100%;
+    transition: transform 0.3s, box-shadow 0.3s;
+    color: inherit;
+}
+.feature-tile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(15,23,42,0.1);
+    color: inherit;
+}
+.feature-tile-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+.feature-tile h6 { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; color: #0f172a; }
+.feature-tile p { font-size: 0.8rem; color: #64748b; margin: 0; }
+
+.cashier-section { background: #f8fafc; }
+
+@media (max-width: 767.98px) {
+    .sc-copy { left: 5%; right: 5%; top: 16%; max-width: none; }
+    .sc-building { height: 40vh; bottom: 12%; }
+    .sc-door-frame { height: 55vh; }
+}
